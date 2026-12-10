@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1030" viewBox="0 0 1400 1030" role="img"><title>3.4  Shared memory and control paths</title><defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto-start-reverse" markerUnits="strokeWidth"><path d="M0,0 L0,6 L8,3 z" fill="context-stroke"/></marker></defs><rect width="100%" height="100%" fill="#fff"/><style>text{font-family:Arial,Helvetica,sans-serif;fill:#16243c}.title{font-size:34px;font-weight:700}.sub{font-size:20px;fill:#526079}.label{font-size:22px;font-weight:600}.small{font-size:18px;fill:#526079}</style><text x="48" y="55" class="title">3.4  Shared memory and control paths</text><text x="48" y="90" class="sub">Weight loads and output stores share one external memory port.</text>
+<rect x="460" y="135" width="400" height="80" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="660.0" y="169.0" class="label" text-anchor="middle">External memory</text>
+<text x="660.0" y="195.0" class="small" text-anchor="middle">Activation / weight / output traffic</text>
+<rect x="420" y="280" width="480" height="90" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="660.0" y="319.0" class="label" text-anchor="middle">Shared-port loader / store engine</text>
+<text x="660.0" y="345.0" class="small" text-anchor="middle">Arbitration + memory backpressure</text>
+<path d="M 660,215 L 660,280" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<rect x="180" y="450" width="380" height="90" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="370.0" y="489.0" class="label" text-anchor="middle">Activation panel SRAM</text>
+<text x="370.0" y="515.0" class="small" text-anchor="middle">Panel reuse; banked array feeds</text>
+<rect x="760" y="450" width="380" height="90" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="950.0" y="489.0" class="label" text-anchor="middle">Weight buffers A / B</text>
+<text x="950.0" y="515.0" class="small" text-anchor="middle">Prefetch next tile</text>
+<path d="M 540,370 L 540,410 L 370,410 L 370,450" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M 780,370 L 780,410 L 950,410 L 950,450" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="470" y="640" width="380" height="100" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="660.0" y="684.0" class="label" text-anchor="middle">16×16 systolic array</text>
+<text x="660.0" y="710.0" class="small" text-anchor="middle">W8A8 multiply / INT32 accumulate</text>
+<path d="M 370,540 L 370,590 L 560,590 L 560,640" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M 950,540 L 950,590 L 760,590 L 760,640" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="470" y="805" width="380" height="85" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="660.0" y="841.5" class="label" text-anchor="middle">Output buffers A / B</text>
+<text x="660.0" y="867.5" class="small" text-anchor="middle">Store overlaps compute</text>
+<path d="M 660,740 L 660,805" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M 850,847 L 1175,847 L 1175,325 L 900,325" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="1188" y="746" class="small" text-anchor="start">Writeback</text>
+<rect x="40" y="630" width="280" height="120" rx="12" fill="#f4efff" stroke="#7c3aed" stroke-width="2"/>
+<text x="180.0" y="671.0" class="label" text-anchor="middle">Tile controller</text>
+<text x="180.0" y="697.0" class="small" text-anchor="middle">T + ready/valid</text>
+<text x="180.0" y="723.0" class="small" text-anchor="middle">Buffer lifetime</text>
+<path d="M 180,630 L 120,630 L 120,325 L 420,325" fill="none" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#arrow)" stroke-dasharray="7 6"/>
+<path d="M 320,690 L 470,690" fill="none" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#arrow)" stroke-dasharray="7 6"/>
+<path d="M 180,750 L 180,847 L 470,847" fill="none" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#arrow)" stroke-dasharray="7 6"/>
+<text x="48" y="952" class="small" text-anchor="start">Solid blue: data traffic     Dashed purple: control</text>
+<text x="48" y="990" class="small" text-anchor="start">SRAM banking, port bandwidth, arbitration and buffer reuse must be validated in RTL.</text>
+</svg>

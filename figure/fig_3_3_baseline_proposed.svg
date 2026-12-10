@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1040" viewBox="0 0 1600 1040" role="img"><title>3.3  Baseline vs. proposed FC1 architecture</title><defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto-start-reverse" markerUnits="strokeWidth"><path d="M0,0 L0,6 L8,3 z" fill="context-stroke"/></marker></defs><rect width="100%" height="100%" fill="#fff"/><style>text{font-family:Arial,Helvetica,sans-serif;fill:#16243c}.title{font-size:34px;font-weight:700}.sub{font-size:20px;fill:#526079}.label{font-size:22px;font-weight:600}.small{font-size:18px;fill:#526079}</style><text x="48" y="55" class="title">3.3  Baseline vs. proposed FC1 architecture</text><text x="48" y="90" class="sub">Same 16×16 W8A8 array, FC1 buffers and external bandwidth; pruning resources are additional.</text>
+<rect x="40" y="125" width="740" height="795" rx="18" fill="#f8fafc" stroke="#dbe3ee"/>
+<text x="70" y="167" class="label" text-anchor="start">BASELINE  ·  No pruning</text>
+<rect x="60" y="460" width="170" height="180" rx="12" fill="#f4efff" stroke="#7c3aed" stroke-width="2"/>
+<text x="145.0" y="531.0" class="label" text-anchor="middle">Tile</text>
+<text x="145.0" y="557.0" class="small" text-anchor="middle">controller</text>
+<text x="145.0" y="583.0" class="small" text-anchor="middle">T + valid rows</text>
+<rect x="260" y="205" width="280" height="75" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="400.0" y="236.5" class="label" text-anchor="middle">Token data</text>
+<text x="400.0" y="262.5" class="small" text-anchor="middle">Original sequence: T = 197</text>
+<path d="M 400,280 L 400,440" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="415" y="354" class="small" text-anchor="start">All tokens retained</text>
+<rect x="260" y="440" width="280" height="80" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="400.0" y="474.0" class="label" text-anchor="middle">Activation panel SRAM</text>
+<text x="400.0" y="500.0" class="small" text-anchor="middle">T = 197; panel reuse</text>
+<rect x="260" y="590" width="280" height="95" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="400.0" y="618.5" class="label" text-anchor="middle">16×16 systolic array</text>
+<text x="400.0" y="644.5" class="small" text-anchor="middle">FC1: [T,192] × [192,768]</text>
+<text x="400.0" y="670.5" class="small" text-anchor="middle">W8A8 → INT32</text>
+<rect x="560" y="440" width="200" height="80" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="660.0" y="474.0" class="label" text-anchor="middle">Weight buffers</text>
+<text x="660.0" y="500.0" class="small" text-anchor="middle">A / B; prefetch</text>
+<path d="M 400,520 L 400,590" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M 660,520 L 660,637 L 540,637" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="260" y="745" width="280" height="80" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="400.0" y="779.0" class="label" text-anchor="middle">Output buffers A / B</text>
+<text x="400.0" y="805.0" class="small" text-anchor="middle">Transfer overlaps compute</text>
+<path d="M 400,685 L 400,745" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M 230,550 L 245,550 L 245,480 L 260,480" fill="none" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#arrow)" stroke-dasharray="7 6"/>
+<path d="M 230,550 L 245,550 L 245,637 L 260,637" fill="none" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#arrow)" stroke-dasharray="7 6"/>
+<path d="M 230,550 L 245,550 L 245,785 L 260,785" fill="none" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#arrow)" stroke-dasharray="7 6"/>
+<path d="M 145,640 L 145,860 L 740,860 L 740,520" fill="none" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#arrow)" stroke-dasharray="7 6"/>
+<text x="410" y="894" class="label" text-anchor="middle">Compute every token tile</text>
+<rect x="820" y="125" width="740" height="795" rx="18" fill="#f8fafc" stroke="#dbe3ee"/>
+<text x="850" y="167" class="label" text-anchor="start">PROPOSED  ·  Token compaction</text>
+<rect x="840" y="460" width="170" height="180" rx="12" fill="#f4efff" stroke="#7c3aed" stroke-width="2"/>
+<text x="925.0" y="531.0" class="label" text-anchor="middle">Variable-token</text>
+<text x="925.0" y="557.0" class="small" text-anchor="middle">controller</text>
+<text x="925.0" y="583.0" class="small" text-anchor="middle">T + valid rows</text>
+<rect x="1040" y="205" width="280" height="75" rx="12" fill="#eafaf5" stroke="#078575" stroke-width="2"/>
+<text x="1180.0" y="236.5" class="label" text-anchor="middle">Token data</text>
+<text x="1180.0" y="262.5" class="small" text-anchor="middle">Original sequence: T = 197</text>
+<rect x="1040" y="320" width="280" height="75" rx="12" fill="#eafaf5" stroke="#078575" stroke-width="2"/>
+<text x="1180.0" y="351.5" class="label" text-anchor="middle">Compaction engine</text>
+<text x="1180.0" y="377.5" class="small" text-anchor="middle">Gather; preserve token order</text>
+<rect x="1340" y="205" width="200" height="75" rx="12" fill="#f4efff" stroke="#7c3aed" stroke-width="2"/>
+<text x="1440.0" y="236.5" class="label" text-anchor="middle">Selected indices</text>
+<text x="1440.0" y="262.5" class="small" text-anchor="middle">Python, first version</text>
+<path d="M 1440,280 L 1440,357 L 1320,357" fill="none" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M 1180,280 L 1180,320" fill="none" stroke="#078575" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M 1180,395 L 1180,440" fill="none" stroke="#078575" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="1040" y="440" width="280" height="80" rx="12" fill="#eafaf5" stroke="#078575" stroke-width="2"/>
+<text x="1180.0" y="474.0" class="label" text-anchor="middle">Activation panel SRAM</text>
+<text x="1180.0" y="500.0" class="small" text-anchor="middle">T = 148 after 75% retention</text>
+<rect x="1040" y="590" width="280" height="95" rx="12" fill="#eafaf5" stroke="#078575" stroke-width="2"/>
+<text x="1180.0" y="618.5" class="label" text-anchor="middle">16×16 systolic array</text>
+<text x="1180.0" y="644.5" class="small" text-anchor="middle">FC1: [T,192] × [192,768]</text>
+<text x="1180.0" y="670.5" class="small" text-anchor="middle">W8A8 → INT32</text>
+<rect x="1340" y="440" width="200" height="80" rx="12" fill="#eafaf5" stroke="#078575" stroke-width="2"/>
+<text x="1440.0" y="474.0" class="label" text-anchor="middle">Weight buffers</text>
+<text x="1440.0" y="500.0" class="small" text-anchor="middle">A / B; prefetch</text>
+<path d="M 1180,520 L 1180,590" fill="none" stroke="#078575" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M 1440,520 L 1440,637 L 1320,637" fill="none" stroke="#078575" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="1040" y="745" width="280" height="80" rx="12" fill="#eafaf5" stroke="#078575" stroke-width="2"/>
+<text x="1180.0" y="779.0" class="label" text-anchor="middle">Output buffers A / B</text>
+<text x="1180.0" y="805.0" class="small" text-anchor="middle">Transfer overlaps compute</text>
+<path d="M 1180,685 L 1180,745" fill="none" stroke="#078575" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M 1010,550 L 1025,550 L 1025,480 L 1040,480" fill="none" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#arrow)" stroke-dasharray="7 6"/>
+<path d="M 1010,550 L 1025,550 L 1025,637 L 1040,637" fill="none" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#arrow)" stroke-dasharray="7 6"/>
+<path d="M 1010,550 L 1025,550 L 1025,785 L 1040,785" fill="none" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#arrow)" stroke-dasharray="7 6"/>
+<path d="M 925,460 L 925,357 L 1040,357" fill="none" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#arrow)" stroke-dasharray="7 6"/>
+<path d="M 925,640 L 925,860 L 1520,860 L 1520,520" fill="none" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#arrow)" stroke-dasharray="7 6"/>
+<text x="1190" y="894" class="label" text-anchor="middle">Fewer token tiles</text>
+<path d="M 55,956 L 125,956" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="140" y="963" class="small" text-anchor="start">Data path</text>
+<path d="M 300,956 L 370,956" fill="none" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#arrow)" stroke-dasharray="7 6"/>
+<text x="385" y="963" class="small" text-anchor="start">Control / metadata</text>
+<text x="48" y="1005" class="small" text-anchor="start">Scope: FC1 IP. Pruning occurs at a full block boundary; software preserves attention and residual consistency.</text>
+</svg>

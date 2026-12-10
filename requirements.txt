@@ -1,0 +1,8 @@
+torch
+torchvision
+timm>=1.0
+numpy
+pandas
+matplotlib
+tqdm
+jupyterlab
